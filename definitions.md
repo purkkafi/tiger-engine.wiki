@@ -25,7 +25,7 @@ Many definitions refer to an external file. Paths are usually given relative to 
 <pre><code>\color{&lt;<b><i>color id</i></b>&gt;}{&lt;<b><i>HTML color code</i></b>&gt;}
 </pre></code>
 
-Whenever the game files ask for a color, it may be given as the id of a color definition or inline as the HTML color code.
+Defines a color. Throughout the engine, colors may be specified by a color id or an inline HTML color code. Colors can be used in place of images, creating a `ColorRect` that fills the screen.
 
 #### Examples
 
@@ -37,9 +37,9 @@ Whenever the game files ask for a color, it may be given as the id of a color de
 <pre><code>\img{&lt;<b><i>image id</i></b>&gt;}{&lt;<b><i>path to image</i></b>&gt;}
 </pre></code>
 
-Defines an image relative to the folder `res://assets/img/`. Image definitions are, most notably, used as backgrounds and foregrounds.
+Defines an image relative to the folder `res://assets/img/`. Images are, most notably, used as backgrounds and foregrounds.
 
-Image files supported by Godot are supported. An image may also be a `.tscn` file, in which case the scene is loaded and instantiated at runtime. This can be used to create, for instance, animated backgrounds or foreground overlays (like weather effects).
+All image file types supported by Godot are supported. An image may also be a `.tscn` file, in which case the scene is loaded and instantiated at runtime. This can be used to create, for instance, animated backgrounds or foreground overlays (like weather effects).
 
 #### Examples
 
@@ -72,19 +72,74 @@ Music tracks are stored in the folder `res://assets/music/` and looped continuou
 <pre><code>\trans{&lt;<b><i>transition id</i></b>&gt;}{&lt;<b><i>duration</i></b>&gt; | &lt;<b><i>trans_type ease_type duration</i></b>&gt;}
 </pre></code>
 
-Transitions may be specified everywhere by transition id or inline. Two forms are supported: with just duration (ending with `s` for seconds), defaulting to a linear transition, or also with transition type and ease type constants as defined in Godot's [Tween](https://docs.godotengine.org/en/stable/classes/class_tween.html) class.
+Transitions are used to control all kinds of animations and changes, like a sprite moving or a song fading in. They may be specified by a transition id or inline. Two forms are supported: by just duration (ending with `s` for seconds), which makes the transition linear, or also with transition type and ease type constants as defined in Godot's [Tween](https://docs.godotengine.org/en/stable/classes/class_tween.html) class.
+
+It is good practice to make use of transition ids instead of specifying everything inline because linear transitions look ugly and more complicated ones are cumbersome to type.
 
 #### Examples
 
     A linear transition that lasts for 2 seconds.
     \trans{linear}{2s}
+
+    An instant transition. The other parameters do not matter.
+    \trans{instant}{0s}
     
     A transition that lasts for 1 second, defined with Godot's constants.
     \trans{quadratic}{QUAD EASE_IN_OUT 1s}
 
-### Unlockables
+### Unlockable
 
-TODO
+<pre><code>\unlockable{&lt;<b><i>unlockable id</i></b>&gt;}{&lt;<b><i>trigger</i></b>&gt;}
+</pre></code>
+
+An _unlockable_ is a flag that may be set when playing the game based on its specific trigger. The engine does not assign them any meaning by default, but they can be used to implement features such as galleries and unlockable bonus content. An unlockable id is, by convention, namespaced (`namespace:id`) based on the type of content it unlocks. The engine supports special behaviour for namespaces `song` and `img`.
+
+#### Available triggers
+
+    \from_start
+
+The unlockable is unlocked automatically.
+
+    \manual
+
+The unlockable is unlocked manually by the game script.
+
+<pre><code>\by_song{&lt;<b><i>song id</i></b>&gt;}
+</pre></code>
+
+The unlockable is unlocked when the given song is played.
+
+<pre><code>\by_img{&lt;<b><i>img id</i></b>&gt;}
+</pre></code>
+
+The unlockable is unlocked when the given image is shown.
+
+#### Shorthands
+
+A song or an image that unlocks an associated unlockable can be defined with shorthand syntax:
+
+<pre><code>Unlocks the unlockable song:&lt;<b><i>id</i></b>&gt;
+\song_unlockable{&lt;<b><i>id</i></b>&gt;}{&lt;<b><i>path to song</i></b>&gt;}</pre></code>
+    
+<pre><code>Unlocks the unlockable img:&lt;<b><i>id</i></b>&gt;
+\img_unlockable{&lt;<b><i>id</i></b>&gt;}{&lt;<b><i>path to image</i></b>&gt;}</pre></code>
+
+This is convenient for implementing galleries, as the respective unlockable of each asset doesn't need to be defined manually.
+
+#### Examples
+
+    Bonus content that is unlocked from the start.
+    \unlockable{bonus:my_bonus_content}{\from_start}
+
+    Bonus content that is unlocked via script.
+    \unlockable{bonus:my_bonus_content2}{\manual}
+    
+    Defines the song my_song which, when played in-game, unlocks the unlockable song:my_song.
+    \song_unlockable{my_song}{my_song.ogg}
+    
+    You can do this to associate a song with an unlockable that doesn't match its id.
+    This may be useful depending on how your gallery is implemented.
+    \unlockable{song:the_unlockable}{\by_song{another_song}}
 
 ### Speakers
 
