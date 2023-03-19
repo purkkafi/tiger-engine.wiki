@@ -26,19 +26,26 @@ Sets the background color of various built-in screens, such as the language choi
 
 Sets the color of a shadow that appears behind overlays. Defaults to transparent.
 
-### Overlay animations
+### Title screen
 
-<pre><code>\animate_overlay_in{<b><i>&lt;script path&gt;</i></b>}{<b><i>&lt;method name&gt;</i></b>}
+<pre><code>\title_screen{<b><i>&lt;path to scene&gt;</i></b>}
 </pre></code>
 
-<pre><code>\animate_overlay_out{<b><i>&lt;script path&gt;</i></b>}{<b><i>&lt;method name&gt;</i></b>}
+Uses the given scene as the title screen. If not specified, a dummy scene that can be used to launch a script is used.
+
+### Overlay animations
+
+<pre><code>\animate_overlay_in{<b><i>&lt;path to script&gt;</i></b>}{<b><i>&lt;method name&gt;</i></b>}
+</pre></code>
+
+<pre><code>\animate_overlay_out{<b><i>&lt;path to script&gt;</i></b>}{<b><i>&lt;method name&gt;</i></b>}
 </pre></code>
 
 Uses the given static method in the given `.gd` file to apply an animation whenever an overlay is spawned. The function takes a `Control` and returns the used `Tween` (for timing purposes).
 
 ### Shadow animations
 
-<pre><code>\animate_shadow_in{<b><i>&lt;script path&gt;</i></b>}{<b><i>&lt;method name&gt;</i></b>}
+<pre><code>\animate_shadow_in{<b><i>&lt;path to script&gt;</i></b>}{<b><i>&lt;method name&gt;</i></b>}
 </pre></code>
 
 <pre><code>\animate_shadow_out{<b><i>&lt;script path&gt;</i></b>}{<b><i>&lt;method name&gt;</i></b>}
@@ -48,7 +55,7 @@ The same for the shadows that appear behind overlays.
 
 ### Version callback
 
-<pre><code>\version_callback{<b><i>&lt;script path&gt;</i></b>}{<b><i>&lt;method name&gt;</i></b>}
+<pre><code>\version_callback{<b><i>&lt;path to script&gt;</i></b>}{<b><i>&lt;method name&gt;</i></b>}
 </pre></code>
 
 Uses the given static function in the given `.gd` file to get the version of the game, which is a `String` with no format specified. It is displayed in the game window's title and stored in save files to indicate that a save is from a previous version of the game.
