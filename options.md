@@ -1,3 +1,5 @@
+# options.tef
+
 **options.tef** is the file located in `res://assets/options.tef`. If it exists, it is loaded on startup and used to set various engine options.
 
 ## Structure
