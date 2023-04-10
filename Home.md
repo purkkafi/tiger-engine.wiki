@@ -8,14 +8,15 @@ To get started, clone the [example project](https://github.com/purkkafi/tigereng
 **Coding your game**
 
 * [Scriptfile reference](scriptfiles)
-* Blockfile reference
-* Default Views
+* [Blockfile reference](blockfiles)
+* [Default Views](default-views)
 * Default sprite objects
-** SimpleSprite
+    * SimpleSprite
 
 **Advanced features**
 
 * Styling engine interfaces
+* .tef file format reference
 * Implementing custom Views
 * Implementing custom sprite objects
 * Save compatibility guide
