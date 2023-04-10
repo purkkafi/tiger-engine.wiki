@@ -7,7 +7,7 @@ To get started, clone the [example project](https://github.com/purkkafi/tigereng
 
 **Coding your game**
 
-* [Scriptfile reference][scriptfiles]
+* [Scriptfile reference](scriptfiles)
 * Blockfile reference
 * Default Views
 * Default sprite objects
