@@ -5,11 +5,17 @@ To get started, clone the [example project](https://github.com/purkkafi/tigereng
 * [options.tef](options)
 * [definitions.tef](definitions)
 
+**Coding your game**
+
+* [Scriptfile reference][scriptfiles]
+* Blockfile reference
+* Default Views
+* Default sprite objects
+** SimpleSprite
+
 **Advanced features**
 
-* .tef file format reference
-* Scripting reference
-
-**Engine internals**
-
-* ???
+* Styling engine interfaces
+* Implementing custom Views
+* Implementing custom sprite objects
+* Save compatibility guide
