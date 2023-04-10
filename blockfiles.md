@@ -12,7 +12,7 @@ Every blockfile consists of block declarations, which map a *block id* to its co
 
 Each text block is made of one or more *lines*. Whitespace is handled intelligently; indentation is stripped away, and each sequence of repeated newlines turns into a single line break.
 
-### Available formatting
+## Available formatting
 
 The engine uses Godot's RichTextBlock internally, and BBCode may be used directly. There is also support for the following tags:
 
