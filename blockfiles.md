@@ -1,8 +1,6 @@
-# Blockfile reference
-
 The engine is designed to be multilingual by default; as such, scriptfiles (see [scriptfile reference](scriptfiles)) do not contain prose. It is instead stored in *blockfiles* in the <code>assets/lang/<b><i>&lt;language id&gt;</i></b>/text/</code> folder of every language. The filename of the blockfile, without the extension, is known as the *blockfile id*.
 
-## Structure
+# Structure
 
 Every blockfile consists of block declarations, which map a *block id* to its corresponding text block.
 
@@ -12,7 +10,7 @@ Every blockfile consists of block declarations, which map a *block id* to its co
 
 Each text block is made of one or more *lines*. Whitespace is handled intelligently; indentation is stripped away, and each sequence of repeated newlines turns into a single line break.
 
-## Available formatting
+# Available formatting
 
 The engine uses Godot's RichTextBlock internally, and BBCode may be used directly. There is also support for the following tags:
 
